@@ -1,0 +1,776 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamp & Path</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a calm single-column app; tabs up top on wide screens, a bottom bar on phones. Lamp gold marks what is done, cedar green marks action. */
+:root{
+  --bg:#f2f4f2; --surface:#ffffff; --sunk:#e7ebe8; --line:#d5dcd8;
+  --ink:#1c2622; --muted:#5b6a64; --faint:#8a9792;
+  --cedar:#2e5c4f; --cedar-soft:#dbe8e2; --on-cedar:#ffffff;
+  --lamp:#b8822a; --lamp-soft:#f4e6c8;
+  --work:#3d5f8a; --work-soft:#dfe7f2; --gen:#6a5d84; --gen-soft:#e8e3f0; --faith:#2e5c4f; --faith-soft:#dbe8e2;
+  --danger:#a33b2f;
+  --f-scripture:"Literata", Georgia, "Times New Roman", serif;
+  --f-ui:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111715; --surface:#18201d; --sunk:#202a26; --line:#2d3934;
+  --ink:#e6ece9; --muted:#a3b1ab; --faint:#74827c;
+  --cedar:#7fb8a5; --cedar-soft:#22352f; --on-cedar:#0d1412;
+  --lamp:#e3b45a; --lamp-soft:#3a3020;
+  --work:#8fb0dc; --work-soft:#1f2b3b; --gen:#b6a6d6; --gen-soft:#2a2536; --faith:#7fb8a5; --faith-soft:#22352f;
+  --danger:#e88a7e; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111715; --surface:#18201d; --sunk:#202a26; --line:#2d3934;
+  --ink:#e6ece9; --muted:#a3b1ab; --faint:#74827c;
+  --cedar:#7fb8a5; --cedar-soft:#22352f; --on-cedar:#0d1412;
+  --lamp:#e3b45a; --lamp-soft:#3a3020;
+  --work:#8fb0dc; --work-soft:#1f2b3b; --gen:#b6a6d6; --gen-soft:#2a2536; --faith:#7fb8a5; --faith-soft:#22352f;
+  --danger:#e88a7e; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cedar);outline-offset:2px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:880px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-scripture);font-weight:600;font-size:20px;letter-spacing:.01em}
+.brand svg{flex:none}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px}
+nav.tabs button:hover{background:var(--sunk);color:var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--cedar-soft);color:var(--cedar)}
+nav.tabs svg{width:18px;height:18px}
+
+main{max-width:880px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section.view{display:grid;gap:20px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--f-scripture);font-weight:600;font-size:28px;line-height:1.2}
+h2{font-family:var(--f-scripture);font-weight:600;font-size:20px;line-height:1.3}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:grid;gap:14px;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:8px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--sunk)}
+.btn.primary{background:var(--cedar);border-color:var(--cedar);color:var(--on-cedar)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.lamp{background:var(--lamp-soft);border-color:transparent;color:var(--ink)}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted);padding:6px 10px}
+.btn.ghost:hover{color:var(--ink);background:var(--sunk)}
+.btn.danger{color:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+
+input[type=text],input[type=date],input[type=number],input[type=search],textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{resize:vertical;line-height:1.6}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+
+.chip{border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.cat{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:4px}
+.cat.work{background:var(--work-soft);color:var(--work)}
+.cat.general{background:var(--gen-soft);color:var(--gen)}
+.cat.faith{background:var(--faith-soft);color:var(--faith)}
+.cat.released{background:var(--lamp-soft);color:var(--lamp)}
+.catpick{display:flex;gap:8px;flex-wrap:wrap}
+.catpick button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;color:var(--muted)}
+.catpick button[aria-pressed="true"][data-cat="work"]{background:var(--work-soft);color:var(--work);border-color:var(--work)}
+.catpick button[aria-pressed="true"][data-cat="general"]{background:var(--gen-soft);color:var(--gen);border-color:var(--gen)}
+.catpick button[aria-pressed="true"][data-cat="faith"]{background:var(--faith-soft);color:var(--faith);border-color:var(--faith)}
+
+/* verse */
+.verse{display:grid;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.verse:first-child{border-top:0;padding-top:0}
+.verse q{font-family:var(--f-scripture);font-size:16px;line-height:1.65;quotes:none}
+.verse .ref{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--cedar)}
+.verse .ref a{color:var(--muted);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.verse .ref a:hover{color:var(--ink)}
+.verse .why{font-size:13px;color:var(--muted)}
+
+.votd{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;display:grid;gap:12px;position:relative;overflow:hidden}
+.votd::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--lamp-soft) 0%,transparent 70%);pointer-events:none}
+.votd q{font-family:var(--f-scripture);font-size:21px;line-height:1.55;quotes:none;max-width:60ch;position:relative;z-index:1}
+.votd .ref{font-weight:700;color:var(--lamp);font-size:14px;letter-spacing:.02em;position:relative;z-index:1}
+
+/* tracker */
+.check{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);cursor:pointer;text-align:left;width:100%}
+.check .box{width:28px;height:28px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center;flex:none}
+.check[aria-pressed="true"]{background:var(--lamp-soft);border-color:var(--lamp)}
+.check[aria-pressed="true"] .box{background:var(--lamp);border-color:var(--lamp);color:var(--surface)}
+.check .t{font-weight:700}
+.pray{display:grid;gap:10px}
+.pray-num{font-family:var(--f-scripture);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.pray-num small{font-family:var(--f-ui);font-size:14px;color:var(--muted);margin-left:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:8px;padding:12px;display:grid;gap:2px}
+.stat b{font-family:var(--f-scripture);font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dow{font-size:11px;color:var(--faint);text-align:center;font-weight:600}
+.cal .d{aspect-ratio:1;max-width:100%;border-radius:6px;background:var(--sunk);display:grid;grid-template-rows:1fr 1fr;overflow:hidden;position:relative}
+.cal .d .r{background:transparent}.cal .d .p{background:transparent}
+.cal .d.read .r{background:var(--lamp)}
+.cal .d.prayed .p{background:var(--cedar)}
+.cal .d.today{outline:2px solid var(--ink);outline-offset:1px}
+.cal .d.future{opacity:.35}
+.cal .d span.n{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);mix-blend-mode:normal;text-shadow:0 0 3px var(--surface)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.encourage{font-family:var(--f-scripture);font-style:italic;font-size:16px;color:var(--ink)}
+
+/* entries */
+.entry{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
+.entry:first-child{border-top:0;padding-top:0}
+.entry .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.entry .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.entry.released .body{color:var(--muted)}
+.entry .body.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.entry .acts{display:flex;gap:4px;flex-wrap:wrap}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r);display:grid;gap:8px;justify-items:center}
+
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.status{font-size:12px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.status.cloud i{background:var(--cedar)}
+.status.local i{background:var(--lamp)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:8px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
+.release-card{background:var(--lamp-soft);border-radius:var(--r);padding:20px;display:grid;gap:10px}
+.release-card q{font-family:var(--f-scripture);font-size:17px;quotes:none}
+
+@media (max-width:640px){
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:9}
+  nav.tabs button{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;border-radius:8px}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  h1{font-size:24px}
+  .votd q{font-size:19px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.chip,.check,nav.tabs button{transition:background .15s,color .15s,border-color .15s}}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3c2.4 3 3.6 5.2 3.6 7.1A3.6 3.6 0 0 1 13 13.7a3.6 3.6 0 0 1-3.6-3.6C9.4 8.2 10.6 6 13 3z" fill="var(--lamp)"/><path d="M5 15.5h16l-2.2 4.2a3 3 0 0 1-2.7 1.6H9.9a3 3 0 0 1-2.7-1.6z" fill="var(--cedar)"/></svg>
+      Lamp &amp; Path
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
+      <button role="tab" data-tab="journal" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Journal</button>
+      <button role="tab" data-tab="scripture" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>Scripture</button>
+      <button role="tab" data-tab="notes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Sermon notes</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section class="view" id="v-today">
+    <div class="row" style="justify-content:space-between">
+      <div style="display:grid;gap:4px">
+        <h3 id="today-date">Sunday, November 1</h3>
+        <h1 id="greeting">Good afternoon.</h1>
+      </div>
+      <div class="status" id="status"><i></i><span>Connecting…</span></div>
+    </div>
+
+    <div class="votd">
+      <h3 style="position:relative;z-index:1">Verse for today</h3>
+      <q id="votd-text"></q>
+      <div class="ref" id="votd-ref"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>Today's check-in</h2>
+        <button class="check" id="chk-read" aria-pressed="false">
+          <span class="box"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span style="display:grid"><span class="t">I read my Bible today</span><span class="small muted" id="read-sub">Tap when you've read</span></span>
+        </button>
+        <label class="f">What did you read?<input type="text" id="read-passage" placeholder="e.g. Psalm 23, John 14"></label>
+        <div class="pray">
+          <span class="small muted" style="font-weight:600">Time in prayer today</span>
+          <div class="pray-num"><span id="pray-min">0</span><small>minutes</small></div>
+          <div class="row">
+            <button class="btn lamp" data-pray="5">+5 min</button>
+            <button class="btn lamp" data-pray="10">+10 min</button>
+            <button class="btn lamp" data-pray="15">+15 min</button>
+            <button class="btn ghost" id="pray-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Staying faithful</h2>
+        <p class="encourage" id="encourage"></p>
+        <div class="stats">
+          <div class="stat"><b id="st-read">0</b><span>day reading streak</span></div>
+          <div class="stat"><b id="st-pray">0</b><span>day prayer streak</span></div>
+          <div class="stat"><b id="st-week">0</b><span>min prayed this week</span></div>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="legend"><span><i style="background:var(--lamp)"></i>Read</span><span><i style="background:var(--cedar)"></i>Prayed</span><span>Last 4 weeks</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>On your mind?</h2>
+        <button class="btn primary" data-go="journal">Write it down</button>
+      </div>
+      <p class="muted">Get it out of your head and onto the page. You'll get Scripture that speaks to what you wrote.</p>
+      <div id="recent-entries"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Save to your computer</h2>
+      <p class="muted">Everything here lives only in this browser. Export a copy to keep on your drive, and make a backup now and then so nothing is lost if browser data gets cleared.</p>
+      <div class="row">
+        <button class="btn" id="x-journal">Export journal</button>
+        <button class="btn" id="x-notes">Export sermon notes</button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="x-backup">Download full backup</button>
+        <label class="btn" for="x-restore-file" style="cursor:pointer">Restore from backup</label>
+        <input type="file" id="x-restore-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="small muted" id="x-help">Journal and notes save as Markdown (.md), which opens in Notepad, VS Code, or any text editor. The full backup (.json) is the file you restore from, including your reading and prayer history.</p>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="view" id="v-journal" hidden>
+    <h1>Journal</h1>
+    <div class="grid2" style="align-items:start">
+      <div class="panel">
+        <div class="catpick" id="catpick">
+          <button data-cat="work" aria-pressed="false">Work</button>
+          <button data-cat="general" aria-pressed="true">General</button>
+          <button data-cat="faith" aria-pressed="false">Faith</button>
+        </div>
+        <textarea id="j-text" rows="10" placeholder="What's weighing on you? Write it plainly. Nobody else sees this."></textarea>
+        <div class="row">
+          <button class="btn primary" id="j-save">Save entry</button>
+          <button class="btn lamp" id="j-release">Save &amp; let it go</button>
+        </div>
+        <p class="small muted">"Let it go" saves the entry and marks it as handed over to God, so you can stop carrying it.</p>
+      </div>
+      <div class="panel" id="j-match-panel">
+        <h3>Scripture for what you're writing</h3>
+        <div id="j-matches"></div>
+      </div>
+    </div>
+    <div id="release-moment" hidden></div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Past entries</h2>
+        <div class="row" style="flex:1 1 260px;justify-content:flex-end;max-width:400px">
+          <div style="flex:1 1 180px"><input type="search" id="j-search" placeholder="Search entries"></div>
+          <button class="btn" id="j-export" title="Exports the entries currently shown">Export shown</button>
+        </div>
+      </div>
+      <div class="row" id="j-filter">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="work" aria-pressed="false">Work</button>
+        <button class="chip" data-f="general" aria-pressed="false">General</button>
+        <button class="chip" data-f="faith" aria-pressed="false">Faith</button>
+        <button class="chip" data-f="released" aria-pressed="false">Let go</button>
+      </div>
+      <div id="j-list"></div>
+    </div>
+  </section>
+
+  <!-- SCRIPTURE -->
+  <section class="view" id="v-scripture" hidden>
+    <h1>Scripture companion</h1>
+    <div class="panel">
+      <input type="search" id="s-search" placeholder="Search by feeling, topic, or verse (e.g. worry, boss, Psalm)">
+      <div class="topics" id="s-topics"></div>
+    </div>
+    <div class="panel"><div id="s-results"></div></div>
+    <div class="panel" id="ai-panel">
+      <h2>Ask for more verses</h2>
+      <p class="muted">Describe what you're going through and get passages to study. Each one links to the full text so you can read it in context.</p>
+      <textarea id="ai-q" rows="3" placeholder="e.g. My manager keeps piling on work and I feel like I'm not enough."></textarea>
+      <div class="row"><button class="btn primary" id="ai-go">Find passages</button><span class="small muted" id="ai-status"></span></div>
+      <div id="ai-results"></div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section class="view" id="v-notes" hidden>
+    <h1>Sermon notes</h1>
+    <div class="panel">
+      <div class="grid2" style="gap:12px">
+        <label class="f">Date<input type="date" id="n-date"></label>
+        <label class="f">Sermon title<input type="text" id="n-title" placeholder="Title or theme"></label>
+        <label class="f">Speaker<input type="text" id="n-speaker" placeholder="Pastor or guest speaker"></label>
+        <label class="f">Main passage<input type="text" id="n-passage" placeholder="e.g. Romans 8:28-39"></label>
+      </div>
+      <label class="f">Notes<textarea id="n-body" rows="10" placeholder="Points, quotes, verses mentioned, questions to look into..."></textarea></label>
+      <label class="f">One thing I'll put into practice this week<input type="text" id="n-apply" placeholder="Keep it to one concrete step"></label>
+      <div class="row">
+        <button class="btn primary" id="n-save">Save notes</button>
+        <button class="btn ghost" id="n-clear">Start new</button>
+        <span class="small muted" id="n-editing"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Past sermons</h2>
+        <button class="btn" id="n-export">Export all notes</button>
+      </div>
+      <div id="n-list"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ---------- Scripture library (King James Version, public domain) ---------- */
+const TOPICS=[
+ {id:"anxiety",label:"Worry & anxiety",words:["worr","anxi","nervous","panic","overthink","what if","uneasy","restless","can't stop thinking","mind racing"]},
+ {id:"stress",label:"Stress & overwhelm",words:["stress","overwhelm","too much","burn","exhaust","tired","drained","pressure","busy","swamped","heavy","weigh","carry","burden"]},
+ {id:"work",label:"Work",words:["work","job","boss","manager","shift","customer","dealership","shop","coworker","co-worker","career","flat rate","hours","paycheck","service","advisor","overtime"]},
+ {id:"anger",label:"Anger & conflict",words:["angry","anger","mad","frustrat","annoy","argu","fight","yell","snapped","rude","disrespect","conflict","irritat"]},
+ {id:"forgive",label:"Forgiveness",words:["forgiv","hurt me","resent","grudge","betray","wronged","bitter","apolog"]},
+ {id:"family",label:"Home & family",words:["home","family","wife","husband","kids","son","daughter","marriage","spouse","parent","mom","dad","house","brother","sister"]},
+ {id:"money",label:"Money & provision",words:["money","bill","debt","rent","budget","afford","broke","financ","pay","bank","expens","car payment","mortgage"]},
+ {id:"grief",label:"Grief & sorrow",words:["grief","griev","sad","loss","lost","died","death","funeral","miss","lonely","alone","depress","cry","heartbroken","down"]},
+ {id:"fear",label:"Fear & courage",words:["afraid","fear","scared","terrif","courage","brave","uncertain","unknown"]},
+ {id:"weak",label:"Weakness & strength",words:["weak","can't do","not enough","failing","fail","inadequate","give up","quit","hopeless","strength","strong","keep going"]},
+ {id:"guilt",label:"Guilt & grace",words:["guilt","shame","sin","messed up","regret","ashamed","mistake","fell short","repent","confess"]},
+ {id:"temptation",label:"Temptation",words:["tempt","struggle with","addict","relapse","lust","drink","habit","weakness"]},
+ {id:"wisdom",label:"Wisdom & decisions",words:["decid","decision","choice","choose","direction","confus","don't know what","wisdom","guidance","plan","future"]},
+ {id:"gratitude",label:"Gratitude & joy",words:["thank","grateful","blessed","bless","joy","happy","good day","praise","celebrat"]},
+ {id:"patience",label:"Patience & waiting",words:["wait","patien","slow","when will","long time","still haven't","delay"]},
+ {id:"prayer",label:"Prayer",words:["pray","prayer","talk to god","quiet time","devotion"]},
+ {id:"word",label:"Reading the Word",words:["bible","scripture","read","study","word of god","verse"]},
+ {id:"peace",label:"Peace & rest",words:["peace","rest","sleep","calm","quiet","insomnia","can't sleep","still"]},
+ {id:"hope",label:"Hope & purpose",words:["hope","purpose","meaning","why am i","calling","plan for me","point"]},
+ {id:"friends",label:"Friendship & church",words:["friend","church","fellowship","community","accountab","brother in christ","small group","mentor"]}
+];
+const V=[
+ {ref:"Philippians 4:6-7",t:["anxiety","prayer","peace"],text:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."},
+ {ref:"1 Peter 5:7",t:["anxiety","stress"],text:"Casting all your care upon him; for he careth for you."},
+ {ref:"Matthew 11:28",t:["stress","peace","weak"],text:"Come unto me, all ye that labour and are heavy laden, and I will give you rest."},
+ {ref:"Matthew 6:34",t:["anxiety","stress"],text:"Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof."},
+ {ref:"Isaiah 41:10",t:["fear","weak","anxiety"],text:"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."},
+ {ref:"Joshua 1:9",t:["fear","weak","work"],text:"Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."},
+ {ref:"Psalm 46:1",t:["stress","fear","grief"],text:"God is our refuge and strength, a very present help in trouble."},
+ {ref:"Psalm 55:22",t:["stress","anxiety"],text:"Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved."},
+ {ref:"Proverbs 3:5-6",t:["wisdom","anxiety","hope"],text:"Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths."},
+ {ref:"Colossians 3:23",t:["work"],text:"And whatsoever ye do, do it heartily, as to the Lord, and not unto men;"},
+ {ref:"Galatians 6:9",t:["work","weak","patience"],text:"And let us not be weary in well doing: for in due season we shall reap, if we faint not."},
+ {ref:"Isaiah 40:31",t:["weak","patience","stress"],text:"But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint."},
+ {ref:"Proverbs 16:3",t:["work","wisdom"],text:"Commit thy works unto the LORD, and thy thoughts shall be established."},
+ {ref:"Luke 16:10",t:["work","money"],text:"He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much."},
+ {ref:"James 1:19-20",t:["anger"],text:"Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath: For the wrath of man worketh not the righteousness of God."},
+ {ref:"Proverbs 15:1",t:["anger","work","family"],text:"A soft answer turneth away wrath: but grievous words stir up anger."},
+ {ref:"Ephesians 4:26",t:["anger"],text:"Be ye angry, and sin not: let not the sun go down upon your wrath:"},
+ {ref:"Romans 12:18",t:["anger","work","family"],text:"If it be possible, as much as lieth in you, live peaceably with all men."},
+ {ref:"Ephesians 4:32",t:["forgive","family"],text:"And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."},
+ {ref:"Colossians 3:13",t:["forgive","anger"],text:"Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye."},
+ {ref:"1 Corinthians 13:4-5",t:["family","anger","patience"],text:"Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil;"},
+ {ref:"Colossians 3:19",t:["family"],text:"Husbands, love your wives, and be not bitter against them."},
+ {ref:"Philippians 4:19",t:["money","anxiety"],text:"But my God shall supply all your need according to his riches in glory by Christ Jesus."},
+ {ref:"Matthew 6:33",t:["money","hope","anxiety"],text:"But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."},
+ {ref:"Hebrews 13:5",t:["money","grief","fear"],text:"Let your conversation be without covetousness; and be content with such things as ye have: for he hath said, I will never leave thee, nor forsake thee."},
+ {ref:"Psalm 34:18",t:["grief"],text:"The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit."},
+ {ref:"Psalm 147:3",t:["grief"],text:"He healeth the broken in heart, and bindeth up their wounds."},
+ {ref:"Psalm 23:1-3",t:["grief","peace","money"],text:"The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake."},
+ {ref:"2 Corinthians 12:9",t:["weak","guilt"],text:"And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me."},
+ {ref:"Philippians 4:13",t:["weak","work"],text:"I can do all things through Christ which strengtheneth me."},
+ {ref:"2 Timothy 1:7",t:["fear","anxiety"],text:"For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."},
+ {ref:"Psalm 56:3",t:["fear"],text:"What time I am afraid, I will trust in thee."},
+ {ref:"1 John 1:9",t:["guilt"],text:"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness."},
+ {ref:"Romans 8:1",t:["guilt"],text:"There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit."},
+ {ref:"Lamentations 3:22-23",t:["guilt","hope","grief"],text:"It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness."},
+ {ref:"1 Corinthians 10:13",t:["temptation"],text:"There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it."},
+ {ref:"Galatians 5:22-23",t:["temptation","patience","anger"],text:"But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law."},
+ {ref:"James 1:5",t:["wisdom"],text:"If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him."},
+ {ref:"Psalm 37:5",t:["wisdom","patience","work"],text:"Commit thy way unto the LORD; trust also in him; and he shall bring it to pass."},
+ {ref:"Psalm 118:24",t:["gratitude"],text:"This is the day which the LORD hath made; we will rejoice and be glad in it."},
+ {ref:"1 Thessalonians 5:16-18",t:["gratitude","prayer"],text:"Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you."},
+ {ref:"Psalm 100:4",t:["gratitude"],text:"Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name."},
+ {ref:"Psalm 27:14",t:["patience","fear"],text:"Wait on the LORD: be of good courage, and he shall strengthen thine heart: wait, I say, on the LORD."},
+ {ref:"Matthew 6:6",t:["prayer"],text:"But thou, when thou prayest, enter into thy closet, and when thou hast shut thy door, pray to thy Father which is in secret; and thy Father which seeth in secret shall reward thee openly."},
+ {ref:"Psalm 139:23-24",t:["prayer","guilt"],text:"Search me, O God, and know my heart: try me, and know my thoughts: And see if there be any wicked way in me, and lead me in the way everlasting."},
+ {ref:"Psalm 119:105",t:["word","wisdom"],text:"Thy word is a lamp unto my feet, and a light unto my path."},
+ {ref:"Joshua 1:8",t:["word"],text:"This book of the law shall not depart out of thy mouth; but thou shalt meditate therein day and night, that thou mayest observe to do according to all that is written therein: for then thou shalt make thy way prosperous, and then thou shalt have good success."},
+ {ref:"John 14:27",t:["peace","anxiety","fear"],text:"Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid."},
+ {ref:"Isaiah 26:3",t:["peace","anxiety"],text:"Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."},
+ {ref:"Psalm 4:8",t:["peace"],text:"I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."},
+ {ref:"Romans 8:28",t:["hope","grief"],text:"And we know that all things work together for good to them that love God, to them who are the called according to his purpose."},
+ {ref:"Jeremiah 29:11",t:["hope","wisdom"],text:"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end."},
+ {ref:"Romans 15:13",t:["hope","gratitude"],text:"Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost."},
+ {ref:"Proverbs 27:17",t:["friends"],text:"Iron sharpeneth iron; so a man sharpeneth the countenance of his friend."},
+ {ref:"Ecclesiastes 4:9-10",t:["friends","weak"],text:"Two are better than one; because they have a good reward for their labour. For if they fall, the one will lift up his fellow: but woe to him that is alone when he falleth; for he hath not another to help him up."}
+];
+const CAT_DEFAULT={work:["work","stress"],general:["stress","peace"],faith:["prayer","word"]};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayKey=()=>dkey(new Date());
+const parseKey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const fmtDate=(iso,opts={weekday:"short",month:"short",day:"numeric"})=>new Date(iso).toLocaleDateString(undefined,opts);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const bgLink=ref=>`https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref)}&version=KJV`;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600)}
+function verseHTML(v,why){return `<div class="verse"><q>${esc(v.text)}</q><div class="ref">${esc(v.ref)} <a href="${bgLink(v.ref)}" target="_blank" rel="noopener">Read in context</a></div>${why?`<div class="why">${esc(why)}</div>`:""}</div>`}
+
+/* ---------- storage: private cloud store when available, this device otherwise ---------- */
+const S={mode:"pending",data:{entries:{},notes:{},days:{}},base:null};
+const LKEY="lampandpath.v1";
+function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LKEY)||"null");if(r)S.data={entries:r.entries||{},notes:r.notes||{},days:r.days||{}}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S.data))}catch(e){toast("Couldn't save on this device. Check that site storage is allowed.")}}
+function setStatus(){const el=$("#status");el.className="status "+(S.mode==="cloud"?"cloud":S.mode==="local"?"local":"");
+  el.querySelector("span").textContent=S.mode==="cloud"?"Saved privately to your account":S.mode==="local"?"Saved on this device only":"Connecting…"}
+async function initStore(){
+  if(!window.claude||!window.claude.use){S.mode="local";loadLocal();setStatus();renderAll();return}
+  let db=null,user=null,id=null;
+  try{[db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);id=user?await user.id():null}catch(e){}
+  if(!db||!id){S.mode="local";loadLocal();setStatus();renderAll();return}
+  S.mode="cloud";S.base=db.doc(`data/users/${id}/profile`);setStatus();
+  const slow=setTimeout(()=>{$("#status span").textContent="Still connecting… your data may be out of date"},10000);
+  for(const kind of ["entries","notes","days"]){
+    S.base.collection(kind).onSnapshot(snap=>{
+      const o={};snap.docs.forEach(d=>{o[d.id]=d.data()});S.data[kind]=o;
+      if(!snap.metadata.fromCache){clearTimeout(slow);setStatus()}
+      renderAll();
+    },err=>{clearTimeout(slow);$("#status span").textContent="Couldn't reach your saved data"});
+  }
+}
+async function put(kind,obj){
+  S.data[kind]={...S.data[kind],[obj.id]:obj};
+  if(S.mode==="cloud"){try{await S.base.collection(kind).doc(obj.id).set(obj)}catch(e){toast(e&&e.code==="quota_exceeded"?"Storage is full. Delete some old entries to save new ones.":"Couldn't save. Check your connection and try again.")}}
+  else saveLocal();
+}
+async function del(kind,id){
+  const o={...S.data[kind]};delete o[id];S.data[kind]=o;
+  if(S.mode==="cloud"){try{await S.base.collection(kind).doc(id).delete()}catch(e){toast("Couldn't delete. Try again.")}}
+  else saveLocal();
+}
+
+/* ---------- tabs ---------- */
+function showTab(name){
+  $$("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name?"true":"false"));
+  $$("section.view").forEach(s=>s.hidden=s.id!=="v-"+name);
+  window.scrollTo({top:0});
+  if(name==="journal")setTimeout(()=>$("#j-text").focus({preventScroll:true}),50);
+  // Remember the tab in the address bar when the browser allows it. Some previews
+  // (sandboxed iframes, about:srcdoc) refuse URL changes, so failing here is harmless.
+  try{if(location.hash!=="#"+name)history.replaceState(null,"","#"+name)}catch(e){}
+}
+$$("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)showTab(g.dataset.go)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["today","journal","scripture","notes"].includes(h))showTab(h)});
+
+/* ---------- TODAY ---------- */
+function dayOfYear(d){return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
+function renderToday(){
+  const now=new Date(),h=now.getHours();
+  $("#today-date").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  $("#greeting").textContent=h<12?"Good morning.":h<17?"Good afternoon.":"Good evening.";
+  const v=V[(dayOfYear(now)+now.getFullYear())%V.length];
+  $("#votd-text").textContent=v.text;
+  $("#votd-ref").innerHTML=`${esc(v.ref)} · <a href="${bgLink(v.ref)}" target="_blank" rel="noopener" style="color:inherit">read the chapter</a>`;
+
+  const day=S.data.days[todayKey()]||{};
+  $("#chk-read").setAttribute("aria-pressed",day.read?"true":"false");
+  $("#read-sub").textContent=day.read?"Done. Well done today.":"Tap when you've read";
+  if(document.activeElement!==$("#read-passage"))$("#read-passage").value=day.passage||"";
+  $("#pray-min").textContent=day.prayMin||0;
+
+  // streaks
+  const streak=fn=>{let n=0,d=new Date();if(!fn(S.data.days[dkey(d)]))d.setDate(d.getDate()-1);
+    while(fn(S.data.days[dkey(d)])){n++;d.setDate(d.getDate()-1)}return n};
+  const rs=streak(x=>x&&x.read), ps=streak(x=>x&&x.prayMin>0);
+  $("#st-read").textContent=rs;$("#st-pray").textContent=ps;
+  let wk=0;const d0=new Date();for(let i=0;i<7;i++){const x=S.data.days[dkey(d0)];wk+=(x&&x.prayMin)||0;d0.setDate(d0.getDate()-1)}
+  $("#st-week").textContent=wk;
+
+  const done=(day.read?1:0)+(day.prayMin>0?1:0), best=Math.max(rs,ps);
+  let msg;
+  if(done===2)msg="You met with God in the Word and in prayer today. Rest in that.";
+  else if(best>=7)msg=`${best} days in a row. Don't let today break the chain; even five minutes counts.`;
+  else if(best>=2)msg=`${best} days running. "Let us not be weary in well doing." Keep going.`;
+  else if(done===1)msg="Good start today. One more step: open the Word or spend a few minutes in prayer.";
+  else msg="New mercies this morning. It's not too late to start today.";
+  $("#encourage").textContent=msg;
+
+  // calendar: last 4 weeks ending this Saturday
+  const cal=$("#cal");let html=["S","M","T","W","T","F","S"].map(x=>`<div class="dow">${x}</div>`).join("");
+  const end=new Date();end.setDate(end.getDate()+(6-end.getDay()));
+  const start=new Date(end);start.setDate(start.getDate()-27);
+  const tk=todayKey();
+  for(let i=0;i<28;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=dkey(d),x=S.data.days[k]||{};
+    const cls=["d"];if(x.read)cls.push("read");if(x.prayMin>0)cls.push("prayed");if(k===tk)cls.push("today");if(d>new Date()&&k!==tk)cls.push("future");
+    const label=`${d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}: ${x.read?"read":"not read"}, ${x.prayMin||0} min prayer`;
+    html+=`<div class="${cls.join(" ")}" title="${esc(label)}" aria-label="${esc(label)}"><div class="r"></div><div class="p"></div><span class="n">${d.getDate()}</span></div>`}
+  cal.innerHTML=html;
+
+  // recent entries
+  const recent=Object.values(S.data.entries).sort((a,b)=>b.created.localeCompare(a.created)).slice(0,2);
+  $("#recent-entries").innerHTML=recent.length?recent.map(entryHTML).join(""):
+    (S.mode==="pending"?`<p class="muted small">Loading your journal…</p>`:"");
+}
+let dayTimer=null;
+function updateDay(patch){
+  const k=todayKey(),cur=S.data.days[k]||{id:k,date:k,read:false,passage:"",prayMin:0};
+  const next={...cur,...patch,id:k,date:k};S.data.days={...S.data.days,[k]:next};renderToday();
+  clearTimeout(dayTimer);dayTimer=setTimeout(()=>put("days",S.data.days[k]),600);
+}
+$("#chk-read").onclick=()=>{const d=S.data.days[todayKey()]||{};updateDay({read:!d.read});if(!d.read)toast("Bible reading checked off")};
+$("#read-passage").oninput=e=>updateDay({passage:e.target.value.slice(0,200)});
+$$("[data-pray]").forEach(b=>b.onclick=()=>{const d=S.data.days[todayKey()]||{};updateDay({prayMin:(d.prayMin||0)+Number(b.dataset.pray)})});
+$("#pray-reset").onclick=()=>updateDay({prayMin:0});
+
+/* ---------- JOURNAL ---------- */
+let jCat="general",jFilter="all",jEditing=null;
+function matchTopics(text,cat){
+  const s=" "+text.toLowerCase()+" ";const scores={};
+  TOPICS.forEach(tp=>{let n=0;tp.words.forEach(w=>{if(s.includes(w))n++});if(n)scores[tp.id]=n});
+  let ids=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);
+  (CAT_DEFAULT[cat]||[]).forEach(id=>{if(!ids.includes(id))ids.push(id)});
+  return ids;
+}
+function versesFor(text,cat,n=3){
+  const ids=matchTopics(text,cat).slice(0,3);const out=[];
+  ids.forEach(id=>V.filter(v=>v.t.includes(id)).forEach(v=>{if(!out.includes(v))out.push(v)}));
+  return out.slice(0,n).map(v=>({v,topic:TOPICS.find(t=>v.t.includes(t.id)&&ids.includes(t.id))}));
+}
+function renderMatches(){
+  const text=$("#j-text").value;
+  const list=versesFor(text,jCat,3);
+  const lead=text.trim().length<12?`<p class="small muted">Start writing and verses will follow what you share.</p>`:"";
+  $("#j-matches").innerHTML=lead+list.map(({v,topic})=>verseHTML(v,topic?topic.label:"")).join("");
+}
+let mt=null;$("#j-text").oninput=()=>{clearTimeout(mt);mt=setTimeout(renderMatches,350)};
+$$("#catpick button").forEach(b=>b.onclick=()=>{jCat=b.dataset.cat;$$("#catpick button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));renderMatches()});
+async function saveEntry(release){
+  const text=$("#j-text").value.trim();if(!text){toast("Write something first");$("#j-text").focus();return}
+  const verses=versesFor(text,jCat,3).map(x=>x.v.ref);
+  const e=jEditing?{...S.data.entries[jEditing],cat:jCat,text,verses,released:release||S.data.entries[jEditing]?.released||false}
+    :{id:uid(),cat:jCat,text,created:new Date().toISOString(),released:!!release,verses};
+  await put("entries",e);
+  $("#j-text").value="";jEditing=null;$("#j-save").textContent="Save entry";renderMatches();renderJournal();renderToday();
+  if(release)showRelease(e);else toast("Entry saved");
+}
+function showRelease(e){
+  const v=V.find(x=>x.ref==="1 Peter 5:7");
+  const box=$("#release-moment");box.hidden=false;
+  box.innerHTML=`<div class="release-card"><h3 style="color:var(--lamp)">Handed over</h3><q>${esc(v.text)}</q><div class="small" style="font-weight:700">${v.ref}</div>
+  <p class="small muted">Take a breath. You wrote it down; you don't have to hold it in your head anymore.</p>
+  <div><button class="btn ghost" id="rel-close">Close</button></div></div>`;
+  $("#rel-close").onclick=()=>box.hidden=true;
+}
+$("#j-save").onclick=()=>saveEntry(false);
+$("#j-release").onclick=()=>saveEntry(true);
+$$("#j-filter .chip").forEach(b=>b.onclick=()=>{jFilter=b.dataset.f;$$("#j-filter .chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));renderJournal()});
+$("#j-search").oninput=renderJournal;
+const CATNAME={work:"Work",general:"General",faith:"Faith"};
+function entryHTML(e){
+  const vs=(e.verses||[]).map(r=>`<a href="${bgLink(r)}" target="_blank" rel="noopener" style="color:var(--cedar);text-decoration:none;font-weight:600">${esc(r)}</a>`).join(" · ");
+  return `<article class="entry${e.released?" released":""}" data-id="${esc(e.id)}">
+    <div class="meta"><span class="cat ${esc(e.cat)}">${CATNAME[e.cat]||"General"}</span>${e.released?`<span class="cat released">Let go</span>`:""}<span>${fmtDate(e.created,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span></div>
+    <div class="body clamp">${esc(e.text)}</div>
+    ${vs?`<div class="small muted">Scripture: ${vs}</div>`:""}
+    <div class="acts"><button class="btn ghost" data-act="expand">Show all</button><button class="btn ghost" data-act="edit">Edit</button>
+    <button class="btn ghost" data-act="release">${e.released?"Pick back up":"Let it go"}</button><button class="btn ghost danger" data-act="del">Delete</button></div></article>`;
+}
+function renderJournal(){
+  const q=$("#j-search").value.trim().toLowerCase();
+  let list=Object.values(S.data.entries).sort((a,b)=>b.created.localeCompare(a.created));
+  if(jFilter==="released")list=list.filter(e=>e.released);else if(jFilter!=="all")list=list.filter(e=>e.cat===jFilter);
+  if(q)list=list.filter(e=>e.text.toLowerCase().includes(q));
+  const total=Object.keys(S.data.entries).length;
+  $("#j-list").innerHTML=list.length?list.map(entryHTML).join(""):
+    `<div class="empty"><b>${total?"No entries match":"No entries yet"}</b><span class="small">${total?"Try another filter or search.":"Your first entry will show up here. Start with one sentence about today."}</span></div>`;
+}
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest(".entry [data-act]");if(!b)return;
+  const art=b.closest(".entry"),id=art.dataset.id,e=S.data.entries[id];if(!e)return;
+  const act=b.dataset.act;
+  if(act==="expand"){const body=art.querySelector(".body");body.classList.toggle("clamp");b.textContent=body.classList.contains("clamp")?"Show all":"Show less"}
+  else if(act==="edit"){showTab("journal");jEditing=id;jCat=e.cat;$$("#catpick button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===jCat?"true":"false"));$("#j-text").value=e.text;$("#j-save").textContent="Save changes";renderMatches();$("#j-text").focus()}
+  else if(act==="release"){await put("entries",{...e,released:!e.released});renderJournal();renderToday();if(!e.released)showRelease(e)}
+  else if(act==="del"){if(b.dataset.confirm){await del("entries",id);renderJournal();renderToday();toast("Entry deleted")}else{b.dataset.confirm="1";b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent="Delete"}},3000)}}
+});
+
+/* ---------- SCRIPTURE ---------- */
+let sTopic=null;
+function renderScripture(){
+  $("#s-topics").innerHTML=TOPICS.map(t=>`<button class="chip" data-topic="${t.id}" aria-pressed="${sTopic===t.id}">${esc(t.label)}</button>`).join("");
+  const q=$("#s-search").value.trim().toLowerCase();let list,head;
+  if(q){const tids=TOPICS.filter(t=>t.label.toLowerCase().includes(q)||t.words.some(w=>q.includes(w)||w.includes(q))).map(t=>t.id);
+    list=V.filter(v=>v.ref.toLowerCase().includes(q)||v.text.toLowerCase().includes(q)||v.t.some(x=>tids.includes(x)));head=`Results for "${esc(q)}"`}
+  else if(sTopic){list=V.filter(v=>v.t.includes(sTopic));head=esc(TOPICS.find(t=>t.id===sTopic).label)}
+  else{const now=new Date();list=V.filter((_,i)=>i%9===dayOfYear(now)%9).slice(0,5);head="A few to start with"}
+  $("#s-results").innerHTML=`<h3 style="margin-bottom:12px">${head} · ${list.length} verse${list.length===1?"":"s"}</h3>`+
+    (list.length?list.map(v=>verseHTML(v)).join(""):`<div class="empty"><span>Nothing in the built-in library yet. Try a topic above, or ask for more verses below.</span></div>`);
+  $$("#s-topics .chip").forEach(b=>b.onclick=()=>{sTopic=sTopic===b.dataset.topic?null:b.dataset.topic;$("#s-search").value="";renderScripture()});
+}
+$("#s-search").oninput=()=>{sTopic=null;renderScripture()};
+
+let samplePromise=null;
+function getSample(){if(!samplePromise)samplePromise=(window.claude&&window.claude.use)?window.claude.use("sample").catch(()=>null):Promise.resolve(null);return samplePromise}
+getSample().then(s=>{if(!s)$("#ai-panel").hidden=true});
+$("#ai-go").onclick=async()=>{
+  const q=$("#ai-q").value.trim();if(!q){$("#ai-q").focus();return}
+  const sample=await getSample();if(!sample){$("#ai-panel").hidden=true;return}
+  const btn=$("#ai-go");btn.disabled=true;$("#ai-status").textContent="Searching the Scriptures…";$("#ai-results").innerHTML="";
+  try{
+    const res=await sample.json(
+`You are a careful Bible study companion. A Christian is journaling about a struggle and wants passages to study.
+Situation: """${q.slice(0,1500)}"""
+Return ONLY a JSON array of 5 objects: {"ref": "Book Chapter:Verse or range (standard English book names)", "why": "one sentence, plain and warm, on how this passage speaks to the situation"}.
+Choose real, well-known passages that fit the context of the passage itself. Do not quote verse text.`,{modelTier:"quick"});
+    const arr=Array.isArray(res)?res.filter(x=>x&&typeof x.ref==="string").slice(0,6):[];
+    $("#ai-results").innerHTML=arr.length?arr.map(x=>`<div class="verse"><div class="ref" style="font-size:15px">${esc(x.ref)} <a href="${bgLink(x.ref)}" target="_blank" rel="noopener">Read it</a></div><div class="why">${esc(x.why||"")}</div></div>`).join("")+
+      `<p class="small muted" style="margin-top:10px">Suggestions come from Claude. Read each passage in context and test it against Scripture.</p>`:`<p class="muted">No passages came back. Try describing it a different way.</p>`;
+    $("#ai-status").textContent="";
+  }catch(e){
+    $("#ai-status").textContent=e&&e.code==="rate_limited"?"Too many requests right now. Try again in a little while.":e&&e.code==="not_granted"?"Permission wasn't granted, so this feature is off.":"Couldn't get suggestions. Try again.";
+    if(e&&e.code==="not_granted")$("#ai-panel").hidden=true;
+  }finally{btn.disabled=false}
+};
+
+/* ---------- NOTES ---------- */
+let nEditing=null;
+function clearNote(){nEditing=null;$("#n-date").value=todayKey();["#n-title","#n-speaker","#n-passage","#n-body","#n-apply"].forEach(s=>$(s).value="");$("#n-editing").textContent="";$("#n-save").textContent="Save notes"}
+$("#n-clear").onclick=clearNote;
+$("#n-save").onclick=async()=>{
+  const n={id:nEditing||uid(),date:$("#n-date").value||todayKey(),title:$("#n-title").value.trim(),speaker:$("#n-speaker").value.trim(),
+    passage:$("#n-passage").value.trim(),body:$("#n-body").value,apply:$("#n-apply").value.trim(),created:nEditing?S.data.notes[nEditing]?.created:new Date().toISOString()};
+  if(!n.title&&!n.body.trim()){toast("Add a title or some notes first");return}
+  await put("notes",n);toast("Sermon notes saved");clearNote();renderNotes();
+};
+function renderNotes(){
+  const list=Object.values(S.data.notes).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  $("#n-list").innerHTML=list.length?list.map(n=>`<article class="entry" data-nid="${esc(n.id)}">
+    <div class="meta"><span>${n.date?parseKey(n.date).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"}):""}</span>${n.speaker?`<span>· ${esc(n.speaker)}</span>`:""}</div>
+    <h2>${esc(n.title||"Untitled sermon")}</h2>
+    ${n.passage?`<div class="small"><a href="${bgLink(n.passage)}" target="_blank" rel="noopener" style="color:var(--cedar);font-weight:700;text-decoration:none">${esc(n.passage)}</a></div>`:""}
+    ${n.body?`<div class="body clamp">${esc(n.body)}</div>`:""}
+    ${n.apply?`<div class="small" style="background:var(--lamp-soft);padding:8px 12px;border-radius:6px"><b>This week:</b> ${esc(n.apply)}</div>`:""}
+    <div class="acts"><button class="btn ghost" data-nact="expand">Show all</button><button class="btn ghost" data-nact="edit">Edit</button><button class="btn ghost" data-nact="export">Export</button><button class="btn ghost danger" data-nact="del">Delete</button></div></article>`).join(""):
+    `<div class="empty"><b>No sermon notes yet</b><span class="small">Next service, open this tab and jot down the points as they come.</span></div>`;
+}
+document.addEventListener("click",async ev=>{
+  const b=ev.target.closest("[data-nact]");if(!b)return;
+  const art=b.closest(".entry"),id=art.dataset.nid,n=S.data.notes[id];if(!n)return;
+  if(b.dataset.nact==="expand"){const body=art.querySelector(".body");if(body){body.classList.toggle("clamp");b.textContent=body.classList.contains("clamp")?"Show all":"Show less"}}
+  else if(b.dataset.nact==="edit"){nEditing=id;$("#n-date").value=n.date||"";$("#n-title").value=n.title||"";$("#n-speaker").value=n.speaker||"";$("#n-passage").value=n.passage||"";$("#n-body").value=n.body||"";$("#n-apply").value=n.apply||"";$("#n-editing").textContent="Editing saved notes";$("#n-save").textContent="Save changes";window.scrollTo({top:0,behavior:"smooth"})}
+  else if(b.dataset.nact==="export"){const slug=(n.title||"sermon").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"sermon";
+    saveFile(`sermon-${n.date||todayKey()}-${slug}.md`,notesMD([n],n.title||"Sermon notes"),"text/markdown")}
+  else if(b.dataset.nact==="del"){if(b.dataset.confirm){await del("notes",id);renderNotes();toast("Notes deleted")}else{b.dataset.confirm="1";b.textContent="Tap again to delete";setTimeout(()=>{if(b.isConnected){delete b.dataset.confirm;b.textContent="Delete"}},3000)}}
+});
+
+/* ---------- EXPORT & BACKUP ---------- */
+// Chrome/Edge show a "Save as" dialog so you can pick any folder; other browsers save to Downloads.
+async function saveFile(name,text,type){
+  const blob=new Blob([text],{type:type+";charset=utf-8"});
+  if(window.showSaveFilePicker){
+    try{
+      const ext=name.slice(name.lastIndexOf("."));
+      const h=await window.showSaveFilePicker({suggestedName:name,types:[{description:ext===".json"?"Backup file":"Markdown text",accept:{[type]:[ext]}}]});
+      const w=await h.createWritable();await w.write(blob);await w.close();toast(`Saved ${h.name}`);return;
+    }catch(e){if(e&&e.name==="AbortError")return;/* picker not allowed here: fall back */}
+  }
+  try{
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);toast(`Downloaded ${name}`);
+  }catch(e){toast("This browser blocked the download. Open the app from Live Server or GitHub Pages and try again.")}
+}
+const stamp=()=>new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+function journalMD(list,label){
+  const out=[`# Lamp & Path · ${label}`,"",`Exported ${stamp()} · ${list.length} entr${list.length===1?"y":"ies"}`,""];
+  list.forEach(e=>{
+    const when=fmtDate(e.created,{weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+    out.push("---","",`## ${when} · ${CATNAME[e.cat]||"General"}${e.released?" · Let go":""}`,"",e.text,"");
+    if(e.verses&&e.verses.length)out.push(`*Scripture:* ${e.verses.join(", ")}`,"");
+  });
+  return out.join("\n");
+}
+function notesMD(list,label){
+  const out=[`# Lamp & Path · ${label}`,"",`Exported ${stamp()} · ${list.length} sermon${list.length===1?"":"s"}`,""];
+  list.forEach(n=>{
+    const d=n.date?parseKey(n.date).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}):"";
+    out.push("---","",`## ${n.title||"Untitled sermon"}`,"",[d,n.speaker].filter(Boolean).join(" · "),"");
+    if(n.passage)out.push(`**Passage:** ${n.passage}`,"");
+    if(n.body&&n.body.trim())out.push(n.body.trim(),"");
+    if(n.apply)out.push(`**This week I'll:** ${n.apply}`,"");
+  });
+  return out.join("\n");
+}
+const sortedEntries=()=>Object.values(S.data.entries).sort((a,b)=>b.created.localeCompare(a.created));
+const sortedNotes=()=>Object.values(S.data.notes).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+$("#x-journal").onclick=()=>{const l=sortedEntries();if(!l.length)return toast("No journal entries to export yet");saveFile(`lamp-and-path-journal-${todayKey()}.md`,journalMD(l,"Journal"),"text/markdown")};
+$("#x-notes").onclick=$("#n-export").onclick=()=>{const l=sortedNotes();if(!l.length)return toast("No sermon notes to export yet");saveFile(`lamp-and-path-sermon-notes-${todayKey()}.md`,notesMD(l,"Sermon notes"),"text/markdown")};
+$("#j-export").onclick=()=>{
+  const q=$("#j-search").value.trim().toLowerCase();let l=sortedEntries();
+  if(jFilter==="released")l=l.filter(e=>e.released);else if(jFilter!=="all")l=l.filter(e=>e.cat===jFilter);
+  if(q)l=l.filter(e=>e.text.toLowerCase().includes(q));
+  if(!l.length)return toast("No entries match, so there's nothing to export");
+  const label=jFilter==="all"?"Journal":jFilter==="released"?"Journal · Let go":`Journal · ${CATNAME[jFilter]}`;
+  saveFile(`lamp-and-path-${label.toLowerCase().replace(/[^a-z]+/g,"-").replace(/-$/,"")}-${todayKey()}.md`,journalMD(l,label+(q?` · "${q}"`:"")),"text/markdown");
+};
+$("#x-backup").onclick=()=>{
+  const b={app:"lamp-and-path",version:1,exported:new Date().toISOString(),entries:sortedEntries(),notes:sortedNotes(),days:Object.values(S.data.days)};
+  saveFile(`lamp-and-path-backup-${todayKey()}.json`,JSON.stringify(b,null,2),"application/json");
+};
+// Restore merges: items in the backup are added or updated by id; nothing already here is deleted.
+const str=(v,max=20000)=>typeof v==="string"?v.slice(0,max):"";
+function cleanEntry(e){if(!e||!str(e.id,64)||!str(e.text))return null;
+  return {id:str(e.id,64),cat:["work","general","faith"].includes(e.cat)?e.cat:"general",text:str(e.text),created:isNaN(Date.parse(e.created))?new Date().toISOString():e.created,released:!!e.released,verses:Array.isArray(e.verses)?e.verses.filter(x=>typeof x==="string").slice(0,10).map(x=>x.slice(0,60)):[]}}
+function cleanNote(n){if(!n||!str(n.id,64))return null;
+  return {id:str(n.id,64),date:/^\d{4}-\d{2}-\d{2}$/.test(n.date)?n.date:"",title:str(n.title,300),speaker:str(n.speaker,200),passage:str(n.passage,200),body:str(n.body,100000),apply:str(n.apply,500),created:str(n.created,40)}}
+function cleanDay(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d.id||d.date))return null;const k=d.id||d.date;
+  return {id:k,date:k,read:!!d.read,passage:str(d.passage,200),prayMin:Math.max(0,Math.min(1440,Number(d.prayMin)||0))}}
+$("#x-restore-file").onchange=async ev=>{
+  const f=ev.target.files[0];ev.target.value="";if(!f)return;
+  let b;try{b=JSON.parse(await f.text())}catch(e){return toast("That file isn't a Lamp & Path backup. Pick a .json file made with \"Download full backup\".")}
+  if(!b||b.app!=="lamp-and-path")return toast("That file isn't a Lamp & Path backup. Pick a .json file made with \"Download full backup\".");
+  const sets={entries:(b.entries||[]).map(cleanEntry),notes:(b.notes||[]).map(cleanNote),days:(b.days||[]).map(cleanDay)};
+  let added=0,updated=0;
+  for(const kind of ["entries","notes","days"]){
+    const items=sets[kind].filter(Boolean);
+    items.forEach(x=>{S.data[kind][x.id]?updated++:added++});
+    if(S.mode==="cloud"){for(const x of items)await put(kind,x)}
+    else S.data[kind]={...S.data[kind],...Object.fromEntries(items.map(x=>[x.id,x]))};
+  }
+  if(S.mode!=="cloud")saveLocal();
+  renderAll();toast(`Backup restored: ${added} added, ${updated} updated`);
+};
+
+/* ---------- boot ---------- */
+function renderAll(){renderToday();renderJournal();renderNotes()}
+$("#n-date").value=todayKey();
+renderAll();renderMatches();renderScripture();
+{const h=location.hash.slice(1);if(["journal","scripture","notes"].includes(h))showTab(h)}
+initStore();
+</script>
